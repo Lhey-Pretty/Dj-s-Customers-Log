@@ -1,0 +1,173 @@
+  <footer class="mt-8 py-6 text-center text-sm text-[#75651d] dark:text-[#f5edbd] border-t border-[#ead36a] dark:border-[#2d2d2d]">
+    <div class="flex items-center justify-center gap-4">
+      <span>&copy; 2026 FoodHuB Customer Logs</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      updateThemeButton(isDark);
+    }
+    function updateThemeButton(isDark) {
+      const moon = document.getElementById('theme-icon-moon');
+      const sun = document.getElementById('theme-icon-sun');
+      const slider = document.getElementById('theme-slider');
+      const label = document.getElementById('theme-label');
+      
+      if (!moon || !sun) return;
+      
+      if (isDark) {
+        // Dark mode active - slider on RIGHT, show sun icon (to switch to light)
+        moon.classList.add('hidden');
+        sun.classList.remove('hidden');
+        if (slider) slider.classList.add('translate-x-7');
+        if (label) label.textContent = 'Dark Mode';
+      } else {
+        // Light mode active - slider on LEFT, show moon icon (to switch to dark)
+        sun.classList.add('hidden');
+        moon.classList.remove('hidden');
+        if (slider) slider.classList.remove('translate-x-7');
+        if (label) label.textContent = 'Light Mode';
+      }
+    }
+    updateThemeButton(document.documentElement.classList.contains('dark'));
+
+    // Universal Table Paginator (Default 10 per page)
+    document.addEventListener("DOMContentLoaded", function () {
+      const tables = document.querySelectorAll("table");
+      tables.forEach((table, index) => {
+        // Skip tables inside modals or forms if any
+        if (table.closest("#purchase-modal") || table.closest("#customer-modal") || table.closest("#addUserModal") || table.closest("#createModal")) {
+          return;
+        }
+
+        const tbody = table.querySelector("tbody");
+        if (!tbody) return;
+
+        // Kunin ang direct rows sa tbody
+        const allRows = Array.from(tbody.querySelectorAll("tr"));
+        // Huwag i-paginate kung empty message row lang ang nandoon
+        if (allRows.length <= 1 && allRows[0]?.querySelector("td[colspan]")) {
+          return;
+        }
+
+        let pageSize = 10;
+        let currentPage = 1;
+        const totalRows = allRows.length;
+
+        // Container para sa pagination controls
+        const paginationWrapper = document.createElement("div");
+        paginationWrapper.className = "flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#ead36a] dark:border-[#2d2d2d] mt-3 px-2";
+
+        const infoText = document.createElement("div");
+        infoText.className = "text-xs text-gray-500 dark:text-gray-400 font-medium";
+
+        const controls = document.createElement("div");
+        controls.className = "flex items-center gap-1.5";
+
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "px-3 py-1.5 rounded-lg border border-[#ead36a] dark:border-[#2d2d2d] text-xs font-semibold text-[#171717] dark:text-white hover:bg-[#f7d83d] hover:text-[#171717] transition-all disabled:opacity-30 disabled:pointer-events-none";
+        prevBtn.textContent = "Previous";
+
+        const pageIndicator = document.createElement("span");
+        pageIndicator.className = "px-3 py-1 text-xs font-bold text-[#75651d] dark:text-[#f7d83d]";
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "px-3 py-1.5 rounded-lg border border-[#ead36a] dark:border-[#2d2d2d] text-xs font-semibold text-[#171717] dark:text-white hover:bg-[#f7d83d] hover:text-[#171717] transition-all disabled:opacity-30 disabled:pointer-events-none";
+        nextBtn.textContent = "Next";
+
+        const sizeSelect = document.createElement("select");
+        sizeSelect.className = "rounded-lg border border-[#ead36a] dark:border-[#2d2d2d] bg-white dark:bg-[#111] dark:text-white px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-[#f7d83d]";
+        [10, 25, 50, 100].forEach((size) => {
+          const opt = document.createElement("option");
+          opt.value = size;
+          opt.textContent = `${size} / page`;
+          if (size === 10) opt.selected = true;
+          sizeSelect.appendChild(opt);
+        });
+
+        sizeSelect.addEventListener("change", function () {
+          pageSize = parseInt(this.value, 10);
+          currentPage = 1;
+          render();
+        });
+
+        prevBtn.addEventListener("click", function () {
+          if (currentPage > 1) {
+            currentPage--;
+            render();
+          }
+        });
+
+        nextBtn.addEventListener("click", function () {
+          const maxPages = Math.ceil(totalRows / pageSize) || 1;
+          if (currentPage < maxPages) {
+            currentPage++;
+            render();
+          }
+        });
+
+        controls.appendChild(sizeSelect);
+        controls.appendChild(prevBtn);
+        controls.appendChild(pageIndicator);
+        controls.appendChild(nextBtn);
+
+        paginationWrapper.appendChild(infoText);
+        paginationWrapper.appendChild(controls);
+
+        // I-insert pagkatapos ng parent container o table
+        if (table.parentElement && table.parentElement.classList.contains("overflow-x-auto")) {
+          table.parentElement.parentElement.appendChild(paginationWrapper);
+        } else {
+          table.parentElement.appendChild(paginationWrapper);
+        }
+
+        function render() {
+          const maxPages = Math.ceil(totalRows / pageSize) || 1;
+          if (currentPage > maxPages) currentPage = maxPages;
+          if (currentPage < 1) currentPage = 1;
+
+          const start = (currentPage - 1) * pageSize;
+          const end = start + pageSize;
+
+          allRows.forEach((row, i) => {
+            if (i >= start && i < end) {
+              row.style.display = "";
+            } else {
+              row.style.display = "none";
+            }
+          });
+
+          const showingStart = totalRows === 0 ? 0 : start + 1;
+          const showingEnd = Math.min(end, totalRows);
+          infoText.textContent = `Showing ${showingStart} to ${showingEnd} of ${totalRows} entries`;
+          pageIndicator.textContent = `Page ${currentPage} of ${maxPages}`;
+
+          prevBtn.disabled = currentPage === 1;
+          nextBtn.disabled = currentPage === maxPages;
+
+          // Itago ang buttons kung 1 page lang lahat pero ipakita pa rin ang info
+          if (maxPages <= 1 && totalRows <= 10) {
+            prevBtn.style.display = "none";
+            nextBtn.style.display = "none";
+            pageIndicator.style.display = "none";
+            sizeSelect.style.display = "none";
+          } else {
+            prevBtn.style.display = "";
+            nextBtn.style.display = "";
+            pageIndicator.style.display = "";
+            sizeSelect.style.display = "";
+          }
+        }
+
+        render();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+{{> head}}
+<body class="bg-[#fffdf2] dark:bg-[#0f0f0f] min-h-screen">
+  <div class="min-h-screen md:flex">
+    {{> staffSidebar activeSection="dashboard"}}
+    <main id="dashboard" class="flex-1 px-4 py-8 lg:px-8">
+      <header class="mb-8 rounded-2xl bg-[#171717] p-6 text-white shadow-lg relative">
+        <p class="text-sm font-medium uppercase tracking-widest text-[#f7d83d]">Staff workspace</p>
+        <h1 class="mt-2 text-3xl font-bold">Customer Logs Dashboard</h1>
+        <p class="mt-2 text-[#f5edbd] opacity-80">Record and monitor customer activity for FoodHuB.</p>
+        
+        <!-- Dark/Light Mode Toggle Switch -->
+        <div class="absolute top-1/2 right-6 -translate-y-1/2 flex items-center gap-3">
+          <span id="theme-label" class="text-xs font-semibold text-[#f7d83d]">Dark Mode</span>
+          <button id="theme-toggle" onclick="toggleTheme()" class="relative inline-flex h-7 w-14 items-center rounded-full bg-white/20 transition-colors hover:bg-white/30 focus:outline-none focus:ring-2 focus:ring-[#f7d83d] focus:ring-offset-2 focus:ring-offset-[#171717]" aria-label="Toggle dark mode">
+            <span id="theme-slider" class="inline-block h-5 w-5 transform rounded-full bg-white transition-transform translate-x-1"></span>
+            <svg id="theme-icon-moon" class="absolute left-1.5 h-4 w-4 text-[#171717]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+            <svg id="theme-icon-sun" class="absolute right-1.5 h-4 w-4 text-[#f7d83d] hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Stats Cards -->
+      <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <article class="rounded-2xl border border-[#ead36a] dark:border-[#2d2d2d] bg-white dark:bg-[#1a1a1a] p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#fff8d8] dark:bg-[#2a2500] text-[#75651d] dark:text-[#f7d83d]">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
+              </svg>
+            </span>
+            <p class="text-xs font-medium text-gray-400 dark:text-gray-500 uppercase tracking-wide">Total registered</p>
+          </div>
+          <p class="mt-4 text-3xl font-bold text-[#171717] dark:text-white">{{ stats.totalCustomers }}</p>
+          <p class="mt-1 text-sm text-[#75651d] dark:text-[#f5edbd]">Total Customers</p>
+        </article>
+        <article class="rounded-2xl border border-[#ead36a] dark:border-[#2d2d2d] bg-white dark:bg-[#1a1a1a] p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#fff8d8] dark:bg-[#2a2500] text-[#75651d] dark:text-[#f7d83d]">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+              </svg>
+            </span>
+            <p class="text-xs font-medium text-gray-400 dark:text-gray-500 uppercase tracking-wide">All-time records</p>
+          </div>
+          <p class="mt-4 text-3xl font-bold text-[#171717] dark:text-white">{{ stats.totalLogs }}</p>
+          <p class="mt-1 text-sm text-[#75651d] dark:text-[#f5edbd]">Total Purchase Logs</p>
+        </article>
+        <article class="rounded-2xl border border-[#ead36a] dark:border-[#2d2d2d] bg-white dark:bg-[#1a1a1a] p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#fff8d8] dark:bg-[#2a2500] text-[#75651d] dark:text-[#f7d83d]">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+              </svg>
+            </span>
+            <p class="text-xs font-medium text-gray-400 dark:text-gray-500 uppercase tracking-wide">Today's records</p>
+          </div>
+          <p class="mt-4 text-3xl font-bold text-[#171717] dark:text-white">{{ stats.todayPurchases }}</p>
+          <p class="mt-1 text-sm text-[#75651d] dark:text-[#f5edbd]">Today's Purchases</p>
+        </article>
+        <article class="rounded-2xl border border-[#ead36a] dark:border-[#2d2d2d] bg-white dark:bg-[#1a1a1a] p-5 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#fff8d8] dark:bg-[#2a2500] text-[#75651d] dark:text-[#f7d83d]">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
+              </svg>
+            </span>
+            <p class="text-xs font-medium text-gray-400 dark:text-gray-500 uppercase tracking-wide">Redeemed promos</p>
+          </div>
+          <p class="mt-4 text-3xl font-bold text-[#171717] dark:text-white">{{ stats.promoCount }}</p>
+          <p class="mt-1 text-sm text-[#75651d] dark:text-[#f5edbd]">Promo Redemptions</p>
+        </article>
+      </section>
+
+      <!-- Chart + Top Customers -->
+      <div class="mt-6 grid gap-6 lg:grid-cols-3">
+        <section class="lg:col-span-2 rounded-2xl border border-[#ead36a] dark:border-[#2d2d2d] bg-white dark:bg-[#1a1a1a] p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 class="text-lg font-bold text-[#171717] dark:text-white">Purchase Activity</h2>
+              <p class="text-sm text-gray-500 dark:text-gray-400">Last 7 days</p>
+            </div>
+            <span class="rounded-full bg-[#fff8d8] dark:bg-[#2a2500] px-3 py-1 text-xs font-medium text-[#75651d] dark:text-[#f7d83d]">Actual records</span>
+          </div>
+          <div class="flex h-48 items-end gap-2 border-b border-gray-200 dark:border-[#2d2d2d] px-1">
+            {{#each chartDays}}<div class="flex h-full min-w-0 flex-1 flex-col items-center gap-1">
+              <div class="relative w-full flex-1">
+                <div class="absolute bottom-0 left-1/2 w-full max-w-12 -translate-x-1/2 rounded-t-lg bg-[#f7d83d] hover:bg-[#d6a500] transition-colors" style="height: {{height}}%;" title="{{date}}: {{purchases}} purchases">
+                  <span class="absolute bottom-full left-1/2 mb-1 -translate-x-1/2 text-xs text-gray-500 dark:text-gray-400">{{purchases}}</span>
+                </div>
+              </div>
+              <span class="text-xs text-gray-600 dark:text-gray-400">{{label}}</span>
+            </div>{{/each}}
+          </div>
+        </section>
+
+        <section class="rounded-2xl border border-[#ead36a] dark:border-[#2d2d2d] bg-white dark:bg-[#1a1a1a] p-6 shadow-sm">
+          <h2 class="text-lg font-bold text-[#171717] dark:text-white mb-4">Top Customers</h2>
+          <div class="grid gap-3">
+            {{#each topCustomers}}
+            <div class="flex items-center justify-between rounded-xl bg-[#fffdf2] dark:bg-[#111] border border-[#ead36a] dark:border-[#2d2d2d] p-3">
+              <div>
+                <p class="font-semibold text-sm text-[#171717] dark:text-white">{{name}}</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{{customerId}}</p>
+              </div>
+              <span class="rounded-full bg-[#f7d83d] px-3 py-1 text-xs font-bold text-[#171717]">{{purchases}} orders</span>
+            </div>
+            {{else}}
+            <p class="text-sm text-gray-400 dark:text-gray-500 text-center py-4">No purchase data yet.</p>
+            {{/each}}
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+{{> footer}}

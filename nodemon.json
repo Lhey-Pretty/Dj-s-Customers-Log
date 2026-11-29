@@ -1,0 +1,14 @@
+{
+  "watch": [
+    "controllers",
+    "models",
+    "routes",
+    "views",
+    "config",
+    "middleware",
+    "modules",
+    "core",
+    "index.js"
+  ],
+  "ext": "js,mjs,json,xian"
+}
