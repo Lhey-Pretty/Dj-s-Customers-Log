@@ -22,7 +22,7 @@
     "test": "node --test tests/lan.test.js tests/purchaseActivity.test.js"
   },
   "dependencies": {
-    "bcrypt": "^5.1.0",
+    "bcryptjs": "^2.4.3",
     "connect-flash": "^0.1.1",
     "dotenv": "^18.0.10",
     "express": "^4.19.2",

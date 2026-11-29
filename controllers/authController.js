@@ -23,7 +23,7 @@
     SOFTWARE.
     */
 
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import { User } from "../models/userModel.js";
 
 // Helper functions

@@ -1,7 +1,7 @@
 // Safe database setup for Customer Logs: creates the central database if needed and any missing crm_* tables.
 // It never drops data (the old `sync({ force: true })` version did, on a database the other modules share).
 import mysql from "mysql2/promise";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import { sequelize, syncDatabase } from "./config/database.js";
 import { User } from "./models/userModel.js";
 

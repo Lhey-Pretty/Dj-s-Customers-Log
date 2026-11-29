@@ -23,7 +23,7 @@
     SOFTWARE.
     */
 
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 import { User } from "../models/userModel.js";
 import { Op, fn, col } from "sequelize";
 import { Customer, LoyaltyRecord, CustomerLog } from "../models/customerRelations.js";
