@@ -48,6 +48,9 @@ const __dirname = dirname(__filename);
 const app = express();
 const PORT = configuration.port;
 
+// Trust proxy - required when behind reverse proxy (Apache/Nginx)
+app.set('trust proxy', true);
+
 // Initialize database on startup
 try {
   await initializeDatabase();
